@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0B0F;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1E2330;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #252D3D;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(79, 142, 247, 0.3);
+    color: #E8ECF4;
+  }
+}
+
+@layer utilities {
+  .animate-slide-up {
+    animation: slideUp 0.4s ease both;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease both;
+  }
+
+  /* Gradient text utility */
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #4F8EF7, #818CF8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-green {
+    background: linear-gradient(135deg, #22C55E, #10B981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(22, 25, 33, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Markdown content styles */
+.prose-dao {
+  color: #b0bbd6;
+  line-height: 1.75;
+}
+
+.prose-dao h1,
+.prose-dao h2,
+.prose-dao h3 {
+  color: #E8ECF4;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-dao h2 {
+  font-size: 1.125rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #1E2330;
+}
+
+.prose-dao h3 {
+  font-size: 1rem;
+}
+
+.prose-dao p {
+  margin-bottom: 1rem;
+}
+
+.prose-dao code {
+  background: #111318;
+  border: 1px solid #1E2330;
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-size: 0.85em;
+  font-family: var(--font-mono);
+  color: #4F8EF7;
+}
+
+.prose-dao ul,
+.prose-dao ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  space-y: 0.5rem;
+}
+
+.prose-dao li {
+  margin-bottom: 0.35rem;
+}
+
+.prose-dao strong {
+  color: #E8ECF4;
+  font-weight: 600;
+}
+
+.prose-dao a {
+  color: #4F8EF7;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Number counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Focus ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(79, 142, 247, 0.6);
+  outline-offset: 2px;
+}
